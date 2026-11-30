@@ -6,3 +6,5 @@ results_recomputed/
 cache.nosync/
 .venv.nosync/
 results_part2_recomputed/
+venv/
+logs/
