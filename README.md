@@ -7,9 +7,11 @@ evaluated with cross-validation and a Bayesian analysis against a region of prac
 |---|---|
 | **`imdb_sentiment.ipynb`** | Project 1: sparse text representations (token indicator, bag-of-words, TF-IDF) with log-linear and MLP classifiers |
 | **`imdb_sentiment_part2.ipynb`** | Project 2: pretrained word embeddings, embed-and-pool and recurrent encoders, on the same data, folds and protocol |
+| **`imdb_sentiment_part3.ipynb`** | Project 3: instruction-tuned LLMs (zero-shot, few-shot, LoRA), compared with Projects 1 and 2 and stress-tested for robustness |
 
-Each notebook holds its whole pipeline inline: data, tokeniser, models, tuning, cross-validation, Bayesian comparison,
-test evaluation and error analysis.
+The first two notebooks hold their whole pipeline inline: data, tokeniser, models, tuning, cross-validation, Bayesian
+comparison, test evaluation and error analysis. Project 3 needs GPUs for hours, so its pipeline is a package
+(`part3/`) run as Snellius jobs (`jobs/`), and its notebook reads the saved results.
 
 ## Running
 
@@ -28,6 +30,12 @@ laptop CPU. Project 2 ran in under an hour on one A100 GPU and takes several hou
 Project 2 needs Project 1's `results/` (same folds, comparisons, error analysis). On its first run it downloads the
 GloVe and fastText tables (2.7 GB). It keeps only the rows for IMDb words in `cache.nosync/`, which is not in git.
 
+Project 3 runs on Snellius: `SNELLIUS.md` lists every step (Llama access, environment, `bash jobs/submit_all.sh`,
+copying results back, the one test evaluation). It takes about 10–12 A100 hours in six chained jobs (7–9 hours from
+submission, plus queueing). Its notebook then runs on a laptop from `results_part3/`. It needs Projects 1 and 2's
+`results/` and `results_part2/` (folds, scores, predictions). Any stage can be smoke-tested on a few reviews with
+`PART3_RESULTS=/tmp/smoke python -m part3.run <stage> --limit 8 ...`.
+
 ## Layout
 
 | Path | Contents |
@@ -40,11 +48,18 @@ GloVe and fastText tables (2.7 GB). It keeps only the rows for IMDb words in `ca
 | `results/test_results.json`, `results/test_predictions.npz` | The single test evaluation |
 | `results/figures/` | Figures written by the notebook |
 | `results/logs/` | Logs from the original runs |
-| `part2/` | Tutorial 2 modules used by the Part 2 notebook (`clslib.py`, `analysis.py`, ...), and the assignment |
+| `nlp2_tutorial/` | Tutorial 2 modules used by the Part 2 notebook (`clslib.py`, `analysis.py`, ...), and the assignment |
+| `nlp3_tutorial/` | Tutorial 3 (LLM prompting, LoRA, paraphrases on Snellius) and the Project 3 assignment, unchanged |
 | `results_part2/dev_runs.csv`, `results_part2/dev_histories.jsonl` | Every dev-set run of the Part 2 search, with per-epoch losses |
 | `results_part2/cv_scores.csv`, `results_part2/cv_predictions/` | CV scores and validation predictions of the two Part 2 finalists |
 | `results_part2/test_results.json`, `results_part2/test_predictions.npz` | The single Part 2 test evaluation |
 | `results_part2/coverage.csv`, `bda_posterior.npz`, `reproducibility.json`, `figures/` | Embedding coverage, error-analysis posterior, refit check, figures |
+| `part3/` | Project 3 code: data (`data.py`), prompts (`prompts.py`), LLM label scoring and generation (`llm.py`), LoRA (`lora.py`), robustness sets and paraphrasers (`robustness.py`), Projects 1 and 2 refits (`baselines.py`), the stages (`experiments.py`, `run.py`) and the notebook's statistics (`analysis.py`) |
+| `jobs/`, `SNELLIUS.md` | Snellius job scripts (`submit_all.sh` chains them) and how to run them |
+| `results_part3/dev_prompt/`, `dev_lora/` | Every dev run of the prompt and LoRA searches (`stages.json` lists each stage's options), and `chosen/` the configurations |
+| `results_part3/cv_runs/`, `cv_predictions/` | CV scores and validation predictions of the LLM systems, on Projects 1 and 2's folds |
+| `results_part3/robustness/`, `baseline_runs/`, `baseline_oof/` | Every fold model's probabilities on the robustness sets; refit checks of Projects 1 and 2 |
+| `results_part3/test_results.json`, `test_predictions.npz` | The single Project 3 test evaluation |
 | `AI_USAGE.md` | Record of AI assistance |
 
 ## Results, Project 1
@@ -87,11 +102,20 @@ Mean CV accuracy over the same 15 folds:
 - **Errors:** most come from reviews whose opinion words point the other way. Word order helps with negation; the GRU
   is hurt by contrast words and truncation.
 
+## Results, Project 3
+
+*To be filled in once the Snellius runs are in (see `imdb_sentiment_part3.ipynb`).*
+
 ## Credits
 
 `nlp1_tutorial/` contains `analysis.py`, `clslib.py`, `experiment.py`, `loglin.py` and `smlp.py`, copied without
 changes from the NLP1 2026 tutorial repository (`part1/`). They are under the Apache License 2.0 (`nlp1_tutorial/LICENSE`).
-`part2/` holds the tutorial's `part2/` modules (`analysis.py`, `clslib.py`, `experiment.py`, `utils.py`), also unchanged.
+`nlp2_tutorial/` holds the tutorial's `part2/` modules (`analysis.py`, `clslib.py`, `experiment.py`, `utils.py`), also unchanged,
+and `nlp3_tutorial/` the tutorial's `part3/` material.
 Embeddings: GloVe 2024 Wikipedia + Gigaword (Stanford NLP) and fastText `wiki-news-300d-1M` (Mikolov et al., 2018).
 Opinion lexicon: Hu and Liu (2004), through NLTK.
 Data: Maas et al. (2011), *Learning Word Vectors for Sentiment Analysis*, through the `mteb/imdb` copy on Hugging Face.
+Project 3: Qwen2.5-0.5B-Instruct (Qwen team, 2024) and Llama-3.2-3B-Instruct (Meta, 2024); LoRA (Hu et al., 2022) with
+PEFT; DIPPER (Krishna et al., 2023) and OPUS-MT (Tiedemann and Thottingal, 2020) for paraphrases; all-MiniLM-L6-v2
+(Reimers and Gurevych, 2019) for paraphrase similarity; Rotten Tomatoes (Pang and Lee, 2005), Yelp and Amazon polarity
+(Zhang et al., 2015) and counterfactually-augmented IMDb (Kaushik et al., 2020) for robustness.
