@@ -16,3 +16,9 @@ jax
 numpyro
 arviz
 tabulate
+transformers>=4.56
+peft>=0.17
+accelerate
+sentencepiece
+protobuf
+huggingface_hub
