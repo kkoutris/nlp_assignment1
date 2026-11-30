@@ -60,7 +60,6 @@ submission, plus queueing). Its notebook then runs on a laptop from `results_par
 | `results_part3/cv_runs/`, `cv_predictions/` | CV scores and validation predictions of the LLM systems, on Projects 1 and 2's folds |
 | `results_part3/robustness/`, `baseline_runs/`, `baseline_oof/` | Every fold model's probabilities on the robustness sets; refit checks of Projects 1 and 2 |
 | `results_part3/test_results.json`, `test_predictions.npz` | The single Project 3 test evaluation |
-| `AI_USAGE.md` | Record of AI assistance |
 
 ## Results, Project 1
 
