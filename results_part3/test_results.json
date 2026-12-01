@@ -1,0 +1,39 @@
+{
+  "system": "qwen-0.5b-lora",
+  "config": {
+    "prompt_spec": {
+      "instruction": "minimal",
+      "verbalizer": "pos-neg",
+      "k": 0,
+      "selection": "random",
+      "order": "alternating",
+      "demo_format": "chat",
+      "max_review_tokens": 512,
+      "demo_max_tokens": 256
+    },
+    "lora_spec": {
+      "r": 8,
+      "alpha_ratio": 2,
+      "dropout": 0.05,
+      "targets": "attn",
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "batch_size": 16,
+      "max_epochs": 1,
+      "evals_per_epoch": 4,
+      "patience": 3,
+      "warmup": 0.06,
+      "max_review_tokens": 512
+    }
+  },
+  "num_models": 15,
+  "limit": null,
+  "single_model_accuracy_mean": 0.9540903441940887,
+  "single_model_accuracy_std": 0.0005336563865794677,
+  "majority_vote": {
+    "accuracy": 0.9555438482736262,
+    "macro_f1": 0.9555423967144409
+  },
+  "seconds": 1563.1908311843872,
+  "gpu": "NVIDIA A100-SXM4-40GB"
+}
