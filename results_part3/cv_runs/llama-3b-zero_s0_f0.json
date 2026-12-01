@@ -1,0 +1,13 @@
+{
+  "system": "llama-3b-zero",
+  "seed": 0,
+  "fold": 0,
+  "accuracy": 0.9332738228074091,
+  "macro_f1": 0.9332661654544289,
+  "threshold": 0.5,
+  "infer_seconds": 55.17367405544891,
+  "prompt_tokens": 313.7504240692795,
+  "n": 4481,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "limit": null
+}

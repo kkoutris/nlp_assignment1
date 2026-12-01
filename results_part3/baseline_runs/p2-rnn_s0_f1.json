@@ -1,0 +1,12 @@
+{
+  "system": "p2-rnn",
+  "seed": 0,
+  "fold": 1,
+  "agreement_with_saved": 1.0,
+  "accuracy": 0.8960053559473332,
+  "fit_seconds": 6.769294261932373,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "best_epoch": 3,
+  "dev_loss": 0.25734744720458985,
+  "dev_accuracy": 0.896
+}

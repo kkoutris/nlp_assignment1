@@ -1,0 +1,164 @@
+[
+  {
+    "stage": "lora-start",
+    "variant": "start",
+    "seed": 0,
+    "key": "570e8eed4b4c"
+  },
+  {
+    "stage": "lora-start",
+    "variant": "start",
+    "seed": 3,
+    "key": "69082599c4dd"
+  },
+  {
+    "stage": "lora-start",
+    "variant": "start",
+    "seed": 5,
+    "key": "0e75a118649e"
+  },
+  {
+    "stage": "lora-rank",
+    "variant": "r=4",
+    "seed": 0,
+    "key": "4096e0e57f35"
+  },
+  {
+    "stage": "lora-rank",
+    "variant": "r=8",
+    "seed": 0,
+    "key": "570e8eed4b4c"
+  },
+  {
+    "stage": "lora-rank",
+    "variant": "r=16",
+    "seed": 0,
+    "key": "5e7c9dbaeec6"
+  },
+  {
+    "stage": "lora-rank",
+    "variant": "r=32",
+    "seed": 0,
+    "key": "ce31b56743c8"
+  },
+  {
+    "stage": "lora-targets",
+    "variant": "attn",
+    "seed": 0,
+    "key": "570e8eed4b4c"
+  },
+  {
+    "stage": "lora-targets",
+    "variant": "all",
+    "seed": 0,
+    "key": "f812b7c081c8"
+  },
+  {
+    "stage": "lora-lr",
+    "variant": "lr=0.0002",
+    "seed": 0,
+    "key": "570e8eed4b4c"
+  },
+  {
+    "stage": "lora-lr",
+    "variant": "lr=0.0001",
+    "seed": 0,
+    "key": "259c3686a1de"
+  },
+  {
+    "stage": "lora-lr",
+    "variant": "lr=0.0005",
+    "seed": 0,
+    "key": "9b72bdfe1b8a"
+  },
+  {
+    "stage": "lora-length",
+    "variant": "256 tokens",
+    "seed": 0,
+    "key": "fa25afd3482a"
+  },
+  {
+    "stage": "lora-length",
+    "variant": "512 tokens",
+    "seed": 0,
+    "key": "cb80d054a0b2"
+  },
+  {
+    "stage": "lora-length",
+    "variant": "1024 tokens",
+    "seed": 0,
+    "key": "570e8eed4b4c"
+  },
+  {
+    "stage": "lora-final",
+    "variant": "final",
+    "seed": 0,
+    "key": "437c8e0c76e2"
+  },
+  {
+    "stage": "lora-final",
+    "variant": "final",
+    "seed": 3,
+    "key": "189db885712a"
+  },
+  {
+    "stage": "lora-final",
+    "variant": "final",
+    "seed": 5,
+    "key": "03ade36ecab8"
+  },
+  {
+    "stage": "lora-curve",
+    "variant": "fraction 0.05",
+    "seed": 0,
+    "key": "7b719f1b3ae1"
+  },
+  {
+    "stage": "lora-curve",
+    "variant": "fraction 0.05",
+    "seed": 3,
+    "key": "4c607cde7acb"
+  },
+  {
+    "stage": "lora-curve",
+    "variant": "fraction 0.05",
+    "seed": 5,
+    "key": "f1da7dbdbec4"
+  },
+  {
+    "stage": "lora-curve",
+    "variant": "fraction 0.15",
+    "seed": 0,
+    "key": "9f9d64ed5286"
+  },
+  {
+    "stage": "lora-curve",
+    "variant": "fraction 0.15",
+    "seed": 3,
+    "key": "a8817c493f93"
+  },
+  {
+    "stage": "lora-curve",
+    "variant": "fraction 0.15",
+    "seed": 5,
+    "key": "3d4542521c3a"
+  },
+  {
+    "stage": "lora-curve",
+    "variant": "fraction 0.4",
+    "seed": 0,
+    "key": "36a41364cfae"
+  },
+  {
+    "stage": "lora-curve",
+    "variant": "fraction 0.4",
+    "seed": 3,
+    "key": "5b7a717fe8f7"
+  },
+  {
+    "stage": "lora-curve",
+    "variant": "fraction 0.4",
+    "seed": 5,
+    "key": "f8d3655143ff"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "system": "qwen-0.5b-few",
+  "seed": 3,
+  "fold": 3,
+  "accuracy": 0.9236607142857143,
+  "macro_f1": 0.9236195526288082,
+  "threshold": 0.5,
+  "infer_seconds": 40.99529981613159,
+  "prompt_tokens": 788.5890625,
+  "n": 4480,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "limit": null
+}

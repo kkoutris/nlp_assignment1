@@ -1,0 +1,18 @@
+{
+  "system": "qwen-0.5b-lora",
+  "seed": 5,
+  "fold": 3,
+  "accuracy": 0.9497767857142857,
+  "macro_f1": 0.9497766630987171,
+  "threshold": 0.5,
+  "infer_seconds": 18.7668879032135,
+  "prompt_tokens": 292.1408482142857,
+  "n": 4480,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "limit": null,
+  "train_seconds": 354.5272765159607,
+  "best_epoch": 1.0,
+  "trainable_params": 1081344,
+  "peak_gpu_gb": 7.021518336,
+  "tokens_seen": 5302216
+}

@@ -1,0 +1,27 @@
+{
+  "stage": "zero-instruction",
+  "variant": "tutorial",
+  "model": "llama-3b",
+  "spec": {
+    "instruction": "tutorial",
+    "verbalizer": "pos-neg",
+    "k": 0,
+    "selection": "random",
+    "order": "alternating",
+    "demo_format": "chat",
+    "max_review_tokens": 1024,
+    "demo_max_tokens": 256
+  },
+  "seed": 0,
+  "limit": null,
+  "mode": "score",
+  "n": 2500,
+  "accuracy": 0.9432,
+  "log_loss": 0.1531665951753268,
+  "positive_rate": 0.48,
+  "label_mass": 0.9932611584663391,
+  "top_is_label": 0.9996,
+  "prompt_tokens": 341.3508,
+  "seconds": 34.58317017555237,
+  "gpu": "NVIDIA A100-SXM4-40GB"
+}

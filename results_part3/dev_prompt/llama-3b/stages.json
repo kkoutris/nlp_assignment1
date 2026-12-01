@@ -1,0 +1,86 @@
+[
+  {
+    "stage": "zero-instruction",
+    "variant": "minimal",
+    "seed": 0,
+    "key": "87285addaef4"
+  },
+  {
+    "stage": "zero-instruction",
+    "variant": "tutorial",
+    "seed": 0,
+    "key": "0b98c6f86ea8"
+  },
+  {
+    "stage": "zero-instruction",
+    "variant": "imdb",
+    "seed": 0,
+    "key": "65edf4bd4928"
+  },
+  {
+    "stage": "zero-instruction",
+    "variant": "critic",
+    "seed": 0,
+    "key": "4063943ab660"
+  },
+  {
+    "stage": "zero-verbalizer",
+    "variant": "pos-neg",
+    "seed": 0,
+    "key": "87285addaef4"
+  },
+  {
+    "stage": "zero-verbalizer",
+    "variant": "good-bad",
+    "seed": 0,
+    "key": "1ee6a8f081b7"
+  },
+  {
+    "stage": "zero-verbalizer",
+    "variant": "letters",
+    "seed": 0,
+    "key": "ffa3c6af78d4"
+  },
+  {
+    "stage": "zero-verbalizer",
+    "variant": "yes-no",
+    "seed": 0,
+    "key": "a49c8047d6b6"
+  },
+  {
+    "stage": "zero-length",
+    "variant": "256 tokens",
+    "seed": 0,
+    "key": "14f191bed66f"
+  },
+  {
+    "stage": "zero-length",
+    "variant": "512 tokens",
+    "seed": 0,
+    "key": "7e30592a5f6f"
+  },
+  {
+    "stage": "zero-length",
+    "variant": "1024 tokens",
+    "seed": 0,
+    "key": "87285addaef4"
+  },
+  {
+    "stage": "few-transfer",
+    "variant": "qwen-0.5b's few-shot settings",
+    "seed": 0,
+    "key": "8e22d3febac9"
+  },
+  {
+    "stage": "few-transfer",
+    "variant": "qwen-0.5b's few-shot settings",
+    "seed": 3,
+    "key": "9b440d7a6872"
+  },
+  {
+    "stage": "few-transfer",
+    "variant": "qwen-0.5b's few-shot settings",
+    "seed": 5,
+    "key": "8a8427ccf90a"
+  }
+]

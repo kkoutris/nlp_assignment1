@@ -1,0 +1,29 @@
+{
+  "zero": {
+    "spec": {
+      "instruction": "minimal",
+      "verbalizer": "pos-neg",
+      "k": 0,
+      "selection": "random",
+      "order": "alternating",
+      "demo_format": "chat",
+      "max_review_tokens": 512,
+      "demo_max_tokens": 256
+    },
+    "threshold": 0.5
+  },
+  "few": {
+    "spec": {
+      "instruction": "minimal",
+      "verbalizer": "pos-neg",
+      "k": 2,
+      "selection": "random",
+      "order": "alternating",
+      "demo_format": "chat",
+      "max_review_tokens": 512,
+      "demo_max_tokens": 256
+    },
+    "threshold": 0.5,
+    "transferred_from": "qwen-0.5b"
+  }
+}

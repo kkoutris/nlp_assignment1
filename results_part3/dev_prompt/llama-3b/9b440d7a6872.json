@@ -1,0 +1,27 @@
+{
+  "stage": "few-transfer",
+  "variant": "qwen-0.5b's few-shot settings",
+  "model": "llama-3b",
+  "spec": {
+    "instruction": "minimal",
+    "verbalizer": "pos-neg",
+    "k": 2,
+    "selection": "random",
+    "order": "alternating",
+    "demo_format": "chat",
+    "max_review_tokens": 512,
+    "demo_max_tokens": 256
+  },
+  "seed": 3,
+  "limit": null,
+  "mode": "score",
+  "n": 2500,
+  "accuracy": 0.9532,
+  "log_loss": 0.16123048537310533,
+  "positive_rate": 0.4964,
+  "label_mass": 0.9193514585494995,
+  "top_is_label": 0.9376,
+  "prompt_tokens": 751.8764,
+  "seconds": 74.40164852142334,
+  "gpu": "NVIDIA A100-SXM4-40GB"
+}

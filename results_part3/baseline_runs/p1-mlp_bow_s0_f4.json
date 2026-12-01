@@ -1,0 +1,11 @@
+{
+  "system": "p1-mlp_bow",
+  "seed": 0,
+  "fold": 4,
+  "agreement_with_saved": 1.0,
+  "accuracy": 0.8872767857142857,
+  "fit_seconds": 31.764341354370117,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "best_epoch": 8,
+  "dev_loss": 0.3017096392631531
+}

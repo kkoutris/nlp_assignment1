@@ -1,0 +1,27 @@
+{
+  "stage": "zero-length",
+  "variant": "256 tokens",
+  "model": "llama-3b",
+  "spec": {
+    "instruction": "minimal",
+    "verbalizer": "pos-neg",
+    "k": 0,
+    "selection": "random",
+    "order": "alternating",
+    "demo_format": "chat",
+    "max_review_tokens": 256,
+    "demo_max_tokens": 256
+  },
+  "seed": 0,
+  "limit": null,
+  "mode": "score",
+  "n": 2500,
+  "accuracy": 0.9304,
+  "log_loss": 0.18383790327274474,
+  "positive_rate": 0.4688,
+  "label_mass": 0.979271650314331,
+  "top_is_label": 0.996,
+  "prompt_tokens": 254.1244,
+  "seconds": 25.421360731124878,
+  "gpu": "NVIDIA A100-SXM4-40GB"
+}

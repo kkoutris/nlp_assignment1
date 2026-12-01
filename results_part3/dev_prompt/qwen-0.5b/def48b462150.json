@@ -1,0 +1,27 @@
+{
+  "stage": "zero-verbalizer",
+  "variant": "letters",
+  "model": "qwen-0.5b",
+  "spec": {
+    "instruction": "minimal",
+    "verbalizer": "letters",
+    "k": 0,
+    "selection": "random",
+    "order": "alternating",
+    "demo_format": "chat",
+    "max_review_tokens": 1024,
+    "demo_max_tokens": 256
+  },
+  "seed": 0,
+  "limit": null,
+  "mode": "score",
+  "n": 2500,
+  "accuracy": 0.908,
+  "log_loss": 0.276149448255077,
+  "positive_rate": 0.4784,
+  "label_mass": 0.2462473213672638,
+  "top_is_label": 0.0316,
+  "prompt_tokens": 327.6784,
+  "seconds": 10.321184396743774,
+  "gpu": "NVIDIA A100-SXM4-40GB"
+}

@@ -1,0 +1,7 @@
+{
+  "argmax_accuracy": 0.9164,
+  "threshold_accuracy_crossfitted": 0.9152,
+  "threshold_full_dev": 0.40695124864578247,
+  "use_threshold": false,
+  "positive_rate": 0.4852
+}

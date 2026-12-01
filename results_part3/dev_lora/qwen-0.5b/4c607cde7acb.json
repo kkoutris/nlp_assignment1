@@ -1,0 +1,88 @@
+{
+  "stage": "lora-curve",
+  "variant": "fraction 0.05",
+  "seed": 3,
+  "fraction": 0.05,
+  "subset_seed": 3,
+  "limit": null,
+  "key": "4c607cde7acb",
+  "model": "qwen-0.5b",
+  "prompt_spec": {
+    "instruction": "minimal",
+    "verbalizer": "pos-neg",
+    "k": 0,
+    "selection": "random",
+    "order": "alternating",
+    "demo_format": "chat",
+    "max_review_tokens": 512,
+    "demo_max_tokens": 256
+  },
+  "lora_spec": {
+    "r": 8,
+    "alpha_ratio": 2,
+    "dropout": 0.05,
+    "targets": "attn",
+    "lr": 0.0002,
+    "weight_decay": 0.0,
+    "batch_size": 16,
+    "max_epochs": 1,
+    "evals_per_epoch": 4,
+    "patience": 3,
+    "warmup": 0.06,
+    "max_review_tokens": 512
+  },
+  "train_reviews": 1120,
+  "history": [
+    {
+      "step": 17,
+      "epoch": 0.24285714285714285,
+      "train_loss": 0.10766541312777382,
+      "dev_loss": 0.23919180434949813,
+      "dev_accuracy": 0.9132,
+      "seconds": 18.351245641708374
+    },
+    {
+      "step": 34,
+      "epoch": 0.4857142857142857,
+      "train_loss": 0.08390485318195003,
+      "dev_loss": 0.20833567970525474,
+      "dev_accuracy": 0.9156,
+      "seconds": 29.684051752090454
+    },
+    {
+      "step": 51,
+      "epoch": 0.7285714285714285,
+      "train_loss": 0.06999171842072231,
+      "dev_loss": 0.20779787955456414,
+      "dev_accuracy": 0.9188,
+      "seconds": 41.050535678863525
+    },
+    {
+      "step": 68,
+      "epoch": 0.9714285714285714,
+      "train_loss": 0.06211423765247067,
+      "dev_loss": 0.20562753437614884,
+      "dev_accuracy": 0.92,
+      "seconds": 52.38426399230957
+    },
+    {
+      "step": 70,
+      "epoch": 1.0,
+      "train_loss": 0.07689184695482254,
+      "dev_loss": 0.20331663976339623,
+      "dev_accuracy": 0.9208,
+      "seconds": 59.868348360061646
+    }
+  ],
+  "best_step": 70,
+  "best_epoch": 1.0,
+  "dev_loss": 0.20331663976339623,
+  "dev_accuracy": 0.9208,
+  "trainable_params": 1081344,
+  "total_params": 495114112,
+  "train_seconds": 60.210206508636475,
+  "tokens_seen": 332132,
+  "steps": 70,
+  "peak_gpu_gb": 7.00983808,
+  "gpu": "NVIDIA A100-SXM4-40GB"
+}

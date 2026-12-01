@@ -1,0 +1,54 @@
+{
+  "zero": {
+    "spec": {
+      "instruction": "minimal",
+      "verbalizer": "pos-neg",
+      "k": 0,
+      "selection": "random",
+      "order": "alternating",
+      "demo_format": "chat",
+      "max_review_tokens": 512,
+      "demo_max_tokens": 256
+    },
+    "threshold": 0.5
+  },
+  "few": {
+    "spec": {
+      "instruction": "minimal",
+      "verbalizer": "pos-neg",
+      "k": 2,
+      "selection": "random",
+      "order": "alternating",
+      "demo_format": "chat",
+      "max_review_tokens": 512,
+      "demo_max_tokens": 256
+    },
+    "threshold": 0.5
+  },
+  "lora": {
+    "prompt_spec": {
+      "instruction": "minimal",
+      "verbalizer": "pos-neg",
+      "k": 0,
+      "selection": "random",
+      "order": "alternating",
+      "demo_format": "chat",
+      "max_review_tokens": 512,
+      "demo_max_tokens": 256
+    },
+    "lora_spec": {
+      "r": 8,
+      "alpha_ratio": 2,
+      "dropout": 0.05,
+      "targets": "attn",
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "batch_size": 16,
+      "max_epochs": 1,
+      "evals_per_epoch": 4,
+      "patience": 3,
+      "warmup": 0.06,
+      "max_review_tokens": 512
+    }
+  }
+}
