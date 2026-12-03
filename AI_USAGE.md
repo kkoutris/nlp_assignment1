@@ -32,6 +32,6 @@ The agent was used to help with coding and with running the work on Snellius. Th
 | Area | What it did |
 |---|---|
 | Code | Helped write the `part3/` package and the notebook's analysis code, to the team's plan |
-| Snellius | Helped with the job scripts in `jobs/` and the setup notes in `SNELLIUS.md` |
+| Snellius | Helped with the job scripts in `jobs/` and the setup |
 
-The experiment plan, the numbers' interpretation and the notebook's *Result* cells are the team's own.
+The experiment plan, the numbers' interpretation and findings are the team's own.
