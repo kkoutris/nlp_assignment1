@@ -30,11 +30,30 @@ laptop CPU. Project 2 ran in under an hour on one A100 GPU and takes several hou
 Project 2 needs Project 1's `results/` (same folds, comparisons, error analysis). On its first run it downloads the
 GloVe and fastText tables (2.7 GB). It keeps only the rows for IMDb words in `cache.nosync/`, which is not in git.
 
-Project 3 runs on Snellius: `SNELLIUS.md` lists every step (Llama access, environment, `bash jobs/submit_all.sh`,
-copying results back, the one test evaluation). It takes about 10–12 A100 hours in six chained jobs (7–9 hours from
-submission, plus queueing). Its notebook then runs on a laptop from `results_part3/`. It needs Projects 1 and 2's
-`results/` and `results_part2/` (folds, scores, predictions). Any stage can be smoke-tested on a few reviews with
-`PART3_RESULTS=/tmp/smoke python -m part3.run <stage> --limit 8 ...`.
+Project 3's notebook runs on a laptop from the saved `results_part3/`. To recompute it, run the jobs on Snellius
+(next section). It needs Projects 1 and 2's `results/` and `results_part2/` (folds, scores, predictions). Any stage can
+be smoke-tested on a few reviews with `PART3_RESULTS=/tmp/smoke python -m part3.run <stage> --limit 8 ...`.
+
+### Project 3 on Snellius
+
+Six chained SLURM jobs in `jobs/` (about 10–12 A100 hours). Llama-3.2-3B-Instruct is gated: first request access on
+its Hugging Face page and create a Read token.
+
+```bash
+# On a Snellius login node, once
+git clone https://github.com/kkoutris/nlp_assignment1.git && cd nlp_assignment1
+module load 2024 Python/3.12.3-GCCcore-13.3.0
+python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+hf auth login
+bash jobs/submit_all.sh           # LLAMA=0 for Qwen only
+
+# On the laptop, when the queue is empty
+scp -r <user>@snellius.surf.nl:nlp_assignment1/results_part3 .
+scp -r <user>@snellius.surf.nl:nlp_assignment1/cache.nosync/robustness cache.nosync/
+```
+
+Stages skip work already saved, so a failed job can be resubmitted with `sbatch jobs/<job>.sh`. The notebook's
+section 5 names the selected system; `sbatch jobs/40_test.sh <system>` then evaluates it on the test set, once.
 
 ## Layout
 
@@ -55,7 +74,7 @@ submission, plus queueing). Its notebook then runs on a laptop from `results_par
 | `results_part2/test_results.json`, `results_part2/test_predictions.npz` | The single Part 2 test evaluation |
 | `results_part2/coverage.csv`, `bda_posterior.npz`, `reproducibility.json`, `figures/` | Embedding coverage, error-analysis posterior, refit check, figures |
 | `part3/` | Project 3 code: data (`data.py`), prompts (`prompts.py`), LLM label scoring and generation (`llm.py`), LoRA (`lora.py`), robustness sets and paraphrasers (`robustness.py`), Projects 1 and 2 refits (`baselines.py`), the stages (`experiments.py`, `run.py`) and the notebook's statistics (`analysis.py`) |
-| `jobs/`, `SNELLIUS.md` | Snellius job scripts (`submit_all.sh` chains them) and how to run them |
+| `jobs/` | Snellius job scripts (`submit_all.sh` chains them; see *Project 3 on Snellius*) |
 | `results_part3/dev_prompt/`, `dev_lora/` | Every dev run of the prompt and LoRA searches (`stages.json` lists each stage's options), and `chosen/` the configurations |
 | `results_part3/cv_runs/`, `cv_predictions/` | CV scores and validation predictions of the LLM systems, on Projects 1 and 2's folds |
 | `results_part3/robustness/`, `baseline_runs/`, `baseline_oof/` | Every fold model's probabilities on the robustness sets; refit checks of Projects 1 and 2 |
