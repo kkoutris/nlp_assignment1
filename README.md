@@ -19,7 +19,7 @@ comparison, test evaluation and error analysis. Project 3 needs GPUs for hours, 
 python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-jupyter lab imdb_sentiment.ipynb          # or imdb_sentiment_part2.ipynb
+jupyter lab imdb_sentiment.ipynb          # or imdb_sentiment_part2.ipynb or imdb_sentiment_part3.ipynb
 ```
 
 Slow stages save to `results/` (Project 1) or `results_part2/` (Project 2) and skip work already done, so a run from
@@ -103,7 +103,31 @@ Mean CV accuracy over the same 15 folds:
 
 ## Results, Project 3
 
-*To be filled in once the Snellius runs are in (see `imdb_sentiment_part3.ipynb`).*
+Mean CV accuracy over the same 15 folds:
+
+| System | CV accuracy |
+|---|---|
+| Qwen2.5-0.5B-Instruct, LoRA (rank 8, attention, 512 tokens) | **0.9509** |
+| Llama-3.2-3B-Instruct, zero-shot | 0.9345 |
+| Qwen2.5-0.5B-Instruct, few-shot (2 demonstrations) | 0.9226 |
+| Qwen2.5-0.5B-Instruct, zero-shot | 0.9202 |
+| Project 2 selected: embed-and-pool | 0.8961 |
+| Project 1 selected: MLP on bag-of-words | 0.8885 |
+
+- **Prompting:** classification as label scoring (the probability of the two label words). The instruction barely
+  matters; the label words do (*yes/no* sends Llama to chance). Two demonstrations add half a point for Qwen (a tie in
+  CV) and 1.4 for Llama on dev. Greedy generation matches label scoring; sampling only hurts.
+- **LoRA:** 1.08M trainable parameters (0.22%), 7.5 minutes and 7 GB per model. Most settings are within the seed
+  spread. With 1,120 labelled reviews it already beats Projects 1 and 2 trained on 22,402.
+- **Selected system:** Qwen LoRA at every ROPE. It beats every other system with P = 1.00, +5.5 points over Project 2.
+- **Test:** a majority vote of the 15 fold models reaches 0.9555 (single models 0.9541), against 0.8915 for Project 2
+  (exact McNemar p ≈ 6e-228).
+- **Robustness:** out of domain Projects 1 and 2 lose 4–16 points, the LLMs 5–7 on Rotten Tomatoes and none on Yelp
+  and Amazon. On counterfactually edited reviews, Projects 1 and 2 fall to 0.61, the LLMs keep 0.92–0.97.
+  Paraphrases change 5.5–8% of Projects 1 and 2's labels and under 2% of LoRA's. Removing stated ratings costs LoRA
+  3.3 points: it relies on them most.
+- **Selective prediction:** abstaining on low-confidence answers, LoRA answers 77% of Rotten Tomatoes snippets at 95%
+  accuracy, against 3–27% for Projects 1 and 2.
 
 ## Credits
 
