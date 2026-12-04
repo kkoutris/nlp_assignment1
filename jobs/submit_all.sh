@@ -7,7 +7,7 @@
 #             └── 10_qwen_prompts ─────────────┴── 12_llama  (also after 01_paraphrase)
 #
 # About 10-12 A100 hours in all; the chain takes roughly 7-9 hours plus queueing. Every stage skips work that is
-# already saved, so a failed job can simply be resubmitted on its own (SNELLIUS.md, step 6).
+# already saved, so a failed job can simply be resubmitted on its own (README.md, 'Project 3 on Snellius').
 set -eo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p logs
@@ -22,12 +22,12 @@ after() { local ids=() i; for i in "$@"; do [ -n "$i" ] && ids+=("$i"); done; [ 
 
 # Pre-flight: the environment exists, and (if Llama is used) this account can download it.
 module load 2024 2>/dev/null && module load Python/3.12.3-GCCcore-13.3.0 2>/dev/null || true
-source .venv/bin/activate || { echo "No .venv here: follow SNELLIUS.md, step 2."; exit 1; }
+source .venv/bin/activate || { echo "No .venv here: follow README.md, 'Project 3 on Snellius'."; exit 1; }
 python -c "import part3, transformers, peft" || { echo "Packages missing: pip install -r requirements.txt"; exit 1; }
 if [ "$LLAMA" = "1" ]; then
   python -c "from huggingface_hub import auth_check; auth_check('meta-llama/Llama-3.2-3B-Instruct')" 2>/dev/null || {
-    echo "This account cannot download meta-llama/Llama-3.2-3B-Instruct yet: see SNELLIUS.md, step 0 (licence) and"
-    echo "step 3 (hf auth login). Or submit without Llama: LLAMA=0 bash jobs/submit_all.sh"
+    echo "This account cannot download meta-llama/Llama-3.2-3B-Instruct yet: see README.md, 'Project 3 on Snellius' (licence and"
+    echo "hf auth login). Or submit without Llama: LLAMA=0 bash jobs/submit_all.sh"
     exit 1
   }
 fi
@@ -46,4 +46,4 @@ fi
 BASE=$(sub $(after $PARA) jobs/20_baselines.sh);                    echo "20 Projects 1-2 refits        $BASE"
 echo
 echo "All submitted. Watch with:  squeue -u \$USER     Logs: logs/"
-echo "When nothing is left in the queue, copy results_part3/ to your laptop and run the notebook (SNELLIUS.md, step 7)."
+echo "When nothing is left in the queue, copy results_part3/ to your laptop and run the notebook (README.md, 'Project 3 on Snellius')."
